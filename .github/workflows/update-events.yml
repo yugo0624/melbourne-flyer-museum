@@ -1,0 +1,35 @@
+name: Update Melbourne Events
+
+# 1日おきに自動実行する(UTC 14:00 = メルボルン時間 翌日0時頃〔夏時間期間中は1時頃〕)
+# cron の "1-31/2" は「月内の奇数日」に実行するという意味。
+# 月が変わるタイミング(31日→1日など)では2日連続で実行される場合があるが、
+# 個人開発のイベント収集としては実害がないため、このシンプルな方式を採用している。
+# 手動で今すぐ実行したい場合は、GitHubリポジトリの
+# 「Actions」タブ → 「Update Melbourne Events」 → 「Run workflow」から実行できる。
+on:
+  schedule:
+    - cron: '0 14 1-31/2 * *'
+  workflow_dispatch: {}
+
+jobs:
+  update-events:
+    runs-on: ubuntu-latest
+    steps:
+      - name: コードを取得
+        uses: actions/checkout@v4
+
+      - name: Node.jsをセットアップ
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 依存パッケージをインストール
+        working-directory: scripts
+        run: npm install
+
+      - name: イベント情報を取得してFirestoreに保存
+        working-directory: scripts
+        env:
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: npm run fetch

@@ -1,0 +1,13 @@
+{
+  "name": "mfm-event-collector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ticketmaster Discovery APIからイベント情報を取得し、Firestoreに保存するスクリプト",
+  "main": "fetch-events.js",
+  "scripts": {
+    "fetch": "node fetch-events.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.1.0"
+  }
+}

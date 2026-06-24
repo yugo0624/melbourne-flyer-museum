@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Melbourne Flyer Museum",
+    "slug": "melbourne-flyer-museum",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android", "web"],
+    "userInterfaceStyle": "light",
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

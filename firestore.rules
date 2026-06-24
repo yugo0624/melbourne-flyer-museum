@@ -1,0 +1,15 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // flyers コレクションは、アプリからは「読み取り専用」にする。
+    // 書き込みは GitHub Actions が firebase-admin (管理者権限) で行うため、
+    // 管理者権限のアクセスはこのルールの影響を受けない(常に許可される)。
+    // クライアント(アプリ)から直接書き込まれることは防ぐ。
+    match /flyers/{flyerId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
